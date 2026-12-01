@@ -1,1 +1,1 @@
-cb7efc46a2383bad98dc4abaa76848b26b0f213316d2f469251dfa4ad6b76adc  Clippery-Setup-1.2.20.exe
+fdbdb30f59138c72b43fd6d378d8e73f38e0d54e38c9206f4ad01ade7fe83bb0  Clippery-Setup-1.2.21.exe
