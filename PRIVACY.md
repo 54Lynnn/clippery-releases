@@ -1,7 +1,7 @@
 # Clippery 隐私说明 / Privacy Notice
 
-**生效日期 / Effective date**　2026-11-26
-**适用版本 / Version**　Clippery 1.2.16 及后续版本
+**生效日期 / Effective date**　2026-12-01
+**适用版本 / Version**　Clippery 1.2.18 及后续版本
 **适用客户端 / App**　Windows 桌面客户端（`Clippery.Windows.exe`）
 
 ## 一、中文说明
@@ -21,8 +21,8 @@
 
 - 没有遥测、云端使用统计、行为分析或崩溃上报。设置中的使用统计只保存在本机。
 - 没有广告 SDK。
-- 更新检查只访问 GitHub Releases 读取版本信息，不发送剪贴板内容、图片、搜索词或 API Key；自动检查可在设置中关闭。
-- 当前版本没有 Clippery 服务器，开发者不会收到你的剪贴板历史、图片、搜索词或 API Key。
+- 更新检查会优先访问开发者运营的国内静态镜像 `https://clippery.ljj233.top/latest.json`，失败时回退到 GitHub Releases，只读取版本号、发布说明和安装包校验信息；不发送剪贴板内容、图片、搜索词、机器标识或 API Key。自动检查可在设置中关闭。
+- 开发者运营的官网静态镜像只提供版本清单和安装包下载，不接收剪贴板历史、图片、搜索词或 API Key；当前版本没有账号系统、遥测、云同步或广告服务。
 - 不下载网页里的远程图片；只保存剪贴板实际提供的文字、HTML、本地图片、`data:` 图片或位图。
 - 我们不出售你的个人信息。
 
@@ -125,7 +125,7 @@ AI 功能默认关闭，且新安装不预置任何厂商端点、模型或 Key�
 
 Clippery 使用 .NET 10 Desktop Runtime、Microsoft.Data.Sqlite/SQLitePCLRaw、Windows OCR/WinRT 等组件。第三方许可证和版权声明见 `THIRD-PARTY-NOTICES.md` 和安装目录中的 `THIRD-PARTY-NOTICES.TXT`。这些组件不会改变上述“默认不上传”的行为；可选的 AI 请求只发往你配置的端点。
 
-**更新检查 / Update check**：手动点击“检查更新”，或启用“自动检查更新”时，Clippery 会请求 GitHub 的公开接口 `https://api.github.com/repos/54Lynnn/clippery-releases/releases/latest`，读取最新版本号、发布说明和安装包信息。请求不包含剪贴板内容、历史记录、API Key 或账号信息；GitHub 可能看到你的 IP 地址和标准 HTTP 请求头。自动检查默认开启、每天最多一次，可在设置中关闭。Clippery 不会在后台静默下载或安装更新。
+**更新检查与安装包下载 / Update check and installer download**：手动点击“检查更新”，或启用“自动检查更新”时，Clippery 会优先请求国内静态镜像 `https://clippery.ljj233.top/latest.json`，失败时回退到 GitHub 的公开接口 `https://api.github.com/repos/54Lynnn/clippery-releases/releases/latest`，读取最新版本号、发布说明和安装包信息。请求只包含标准 User-Agent，不包含剪贴板内容、历史记录、机器标识、账号或 API Key；镜像服务器和 GitHub 可能看到你的 IP 地址和标准 HTTP 请求头。自动检查默认开启、每天最多一次，可在设置中关闭。只有你在设置页主动点击“立即更新”后，Clippery 才会从 HTTPS 白名单域名下载安装包，并在显示下载大小和进度、校验文件大小与 64 位 SHA-256 后再提示重启安装；不会在后台静默下载或安装。取消下载会删除临时文件。
 
 ### 14. 变更与联系
 
@@ -150,8 +150,8 @@ The current version has no Clippery-operated account system, cloud synchronizati
 
 - No telemetry, usage statistics, behavioral analytics, or crash reporting.
 - No advertising SDK.
-- Update checks contact GitHub Releases for version information and do not send clipboard content, images, search queries, or API keys. Automatic checks can be disabled in Settings.
-- The current version has no Clippery server. The developer does not receive your clipboard history, images, search queries, or API keys.
+- Update checks contact the developer-operated domestic mirror first and fall back to GitHub Releases for version information; they do not send clipboard content, images, search queries, machine identifiers, or API keys. Automatic checks can be disabled in Settings.
+- The static mirror operated by the developer only serves version metadata and installer downloads; it does not receive clipboard history, images, search queries, or API keys. This version has no account system, telemetry, cloud sync, or advertising service.
 - We do not download remote images from web pages; we store only text, HTML, local images, `data:` images, or bitmaps actually provided by the clipboard.
 - We do not sell your personal information.
 
@@ -254,7 +254,7 @@ The Software is not directed to children under 14. Children under 14 must use it
 
 Clippery uses the .NET 10 Desktop Runtime, Microsoft.Data.Sqlite/SQLitePCLRaw, Windows OCR/WinRT, and other components. Third-party licenses and copyright notices are in `THIRD-PARTY-NOTICES.md` and `THIRD-PARTY-NOTICES.TXT` in the installation directory. These components do not change the “no upload by default” behavior; optional AI requests go only to the endpoint you configure.
 
-**Update check:** When you click “Check for updates,” or when “Check for updates automatically” is enabled, Clippery requests GitHub’s public endpoint `https://api.github.com/repos/54Lynnn/clippery-releases/releases/latest` to read the latest version, release notes, and installer metadata. The request does not include clipboard content, history, API keys, or account information; GitHub may see your IP address and standard HTTP headers. Automatic checks are enabled by default, run at most once a day, and can be disabled in Settings. Clippery does not silently download or install updates in the background.
+**Update check and installer download:** When you click “Check for updates,” or when “Check for updates automatically” is enabled, Clippery requests the domestic mirror `https://clippery.ljj233.top/latest.json` first and falls back to GitHub’s public endpoint `https://api.github.com/repos/54Lynnn/clippery-releases/releases/latest`. It reads the latest version, release notes, and installer metadata. Requests contain only a standard user agent—not clipboard content, history, machine identifiers, accounts, or API keys; the mirror and GitHub may see your IP address and standard HTTP headers. Automatic checks are enabled by default, run at most once a day, and can be disabled in Settings. Clippery downloads an installer only after you click “Update now” in Settings, from an allowlisted HTTPS host, while showing download size and progress. It verifies the file size and 64-bit SHA-256 digest before offering to restart and install. It does not silently download or install updates in the background; cancelling a download removes the temporary file.
 
 ### 14. Changes and contact
 
