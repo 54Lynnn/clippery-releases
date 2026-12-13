@@ -1,5 +1,21 @@
 # Clippery 隐私说明 / Privacy Notice
 
+## 1.2.27 变更说明 / Changes in 1.2.27
+
+仅预发布版本（Beta、RC）使用独立目录 %LOCALAPPDATA%\Clippery-Beta、测试环境变量 CLIPPERY_BETA_DATA_DIR 和 Windows 凭据前缀 Clippery-Beta/。正式版的数据目录与凭据保持不变。测试版不启用开机启动或应用内更新。
+
+Star Token 为可选的自营服务。点击入口会在默认浏览器中打开带 Clippery 来源参数的注册或登录页面，登录后可创建或复用专属密钥。连接期间返回 AI 页，或主动点击导入时，应用在本机识别复制的配置。已识别的配置和专属密钥不进入 Clippery 历史。导入后尝试清除当前配置，无法清除 Windows 剪贴板历史、云同步或其他工具保留的副本。测试使用示例文字或图片，可能计费。勾选的服务通过测试后保存，自动索引默认关闭。请检查服务商的费用和隐私条款。
+
+Only prerelease builds (Beta and RC) use %LOCALAPPDATA%\Clippery-Beta, CLIPPERY_BETA_DATA_DIR and the Clippery-Beta/ credential prefix. Startup registration and in-app updates are disabled in prerelease builds. Star Token is an optional first-party service. Its browser sign-in link identifies Clippery and can create or reuse a dedicated key. Returning during setup or requesting import checks the clipboard locally. Recognized setup blocks and dedicated keys are excluded from Clippery history. Clearing the current setup cannot remove copies in Windows history, sync or other tools. Tests send sample data and may incur charges. Selected services are saved after successful testing with automatic indexing off.
+
+“记录来源应用”默认关闭。开启后，Clippery 尝试保存复制时的前台进程名，可能与实际来源不同。不会用这个选项记录完整路径、窗口标题或网址。关闭后不再记录新来源，已有来源保留至对应记录重新复制或删除。来源只在本机用于展示、筛选，不发给 AI，不写入手动备份。
+
+星标保存在本机，明文备份包含对应记录的星标。旧测试版收藏夹中的记录会自动标星。旧标题、备注和分类保留在原测试库中，当前版本不显示、搜索或导出这些信息。导入旧备份只恢复对应的星标，不恢复标题、备注或分类。恢复时跳过已存在的记录。请妥善保管导出的文件。普通删除后记录会立即隐藏，10 秒内可撤销。退出或继续删除会结束撤销机会，未完成的清理在下次启动时重试。永久删除和敏感记录不支持撤销。
+
+Source app recording is off by default. When enabled, Clippery stores the foreground process name, which may differ from the actual source. It does not record paths, window titles or URLs through this option. Turning it off stops new collection. Existing sources remain until the entry is copied again or deleted. Sources stay local and are excluded from AI requests and manual backups.
+
+Stars are stored locally and included with exported items in plaintext backups. Items from older beta folders become favorites. Legacy titles, notes and categories stay in the original database but are not shown, searched or exported. Restoring an older backup imports stars only for this metadata. Restore skips existing items. Keep exports private. Ordinary deletion immediately hides entries and allows undo for ten seconds. Exiting or confirming another deletion ends undo. Unfinished cleanup is retried on startup. Permanent and sensitive deletions cannot be undone.
+
 **生效日期 / Effective date**　2026-12-01
 **适用版本 / Version**　Clippery 1.2.18 及后续版本
 **适用客户端 / App**　Windows 桌面客户端（`Clippery.Windows.exe`）
